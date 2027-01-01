@@ -18,6 +18,7 @@ func TestTNGFUeRemoveDeletesRadiusSession(t *testing.T) {
 
 	ue := newRemovableUe()
 	ue.RadiusSession = self.NewRadiusSession(id)
+	ue.RadiusSession.ThisUE = ue // set together in the RADIUS handler
 
 	if _, ok := self.RadiusSessionPoolLoad(id); !ok {
 		t.Fatal("session should be in the pool before Remove")
@@ -34,6 +35,7 @@ func TestTNGFUeRemoveKeepsNewerRadiusSession(t *testing.T) {
 
 	ue := newRemovableUe()
 	ue.RadiusSession = self.NewRadiusSession(id)
+	ue.RadiusSession.ThisUE = ue // set together in the RADIUS handler
 	// UE reconnects: a new session replaces the old one under the same key.
 	newer := self.NewRadiusSession(id)
 
